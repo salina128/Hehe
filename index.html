@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day, Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cocoa:#3d251e;
+  --cream:#fdf5e6;
+  --gold:#c5a059;
+  --pink:#ffc0cb;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;font-family:'Poppins',sans-serif;overflow-x:hidden;}
+
+/* --- PAGE 1 --- */
+#page1{
+  height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  background:var(--cocoa); color:var(--cream);
+}
+.cat-gif{width:150px;margin-bottom:20px;}
+.btn-start{
+  background:var(--gold); color:white; border:none;
+  padding:14px 30px; border-radius:50px; font-size:1.1rem;
+  cursor:pointer; margin-top:20px;
+}
+
+/* --- PAGE 2 --- */
+#page2{
+  display:none; min-height:100vh; background:var(--cream); color:var(--cocoa);
+  text-align:center; padding:40px 20px;
+}
+.card-container{
+  display:flex; flex-direction:column; gap:20px;
+  align-items:center; margin-top:30px;
+}
+.card{
+  background:white; width:90%; max-width:400px;
+  border-radius:20px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,.15);
+  animation:fadeIn 1.5s ease forwards; opacity:0;
+}
+.card img{width:100%;}
+.card-text{padding:15px;font-family:'Playfair Display',serif;}
+
+/* --- PAGE 3 --- */
+#page3{
+  display:none; height:100vh; background:var(--pink);
+  align-items:center; justify-content:center; flex-direction:column; position:relative;
+}
+.envelope{
+  font-size:90px; cursor:pointer; animation:float 2s ease-in-out infinite;
+}
+.envelope:hover{transform:scale(1.1);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+
+/* --- LETTER --- */
+#final-letter{
+  display:none; position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:white; color:var(--cocoa); width:85%; max-width:450px;
+  padding:25px; border-radius:20px; text-align:center; box-shadow:0 0 40px rgba(0,0,0,.25);
+  z-index:100;
+}
+
+/* --- CHOCOLATE RAIN --- */
+.choco{position:fixed; top:-10%; font-size:26px; animation:fall linear infinite; pointer-events:none;}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg);}}
+
+/* FadeIn animation for cards */
+@keyframes fadeIn{to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<audio id="loveSong" preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <img class="cat-gif" src="intro.gif">
+  <h1 style="font-family:'Playfair Display'">Hey Love, Happy Chocolate Day!</h1>
+  <p>Preparing something sweet for you…</p>
+  <button class="btn-start" onclick="showPage2()">Open My Heart 🍫</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <span style="color:var(--gold)">SWEET MOMENTS</span>
+  <h2 style="font-family:'Playfair Display'">Choose Your <i>Sweetness</i></h2>
+  <div class="card-container">
+    <div class="card">
+      <img src="kiss.gif">
+      <div class="card-text">
+        See, I brought you some chocolates 🤎<br>
+        Happy Chocolate Day, my love! 🍫<br>
+        You make my world sweeter every day 💖<br>
+        Every moment with you is precious 😘
+      </div>
+    </div>
+    <div class="card">
+      <img src="cake.png">
+      <div class="card-text">
+        A big chocolate cake too 🤎<br>
+        Sweet memories with you are the best 🍰<br>
+        Life is better with your smile 😊<br>
+        I’m so lucky to have you 💕
+      </div>
+    </div>
+    <div class="card">
+      <img src="oreo.png">
+      <div class="card-text">
+        A little Oreo biscuit too 😋<br>
+        You’re the sweetest part of my life 💝<br>
+        I wish our love grows stronger every day ✨
+      </div>
+    </div>
+    <div class="card">
+      <img src="gift.png">
+      <div class="card-text">
+        A special gift for you 🎁<br>
+        Just like my heart, it’s full of love 💖<br>
+        You mean everything to me 🥰
+      </div>
+    </div>
+    <div class="card">
+      <img src="chocolate.gif">
+      <div class="card-text">
+        And chocolate flows like my love for you 🍫<br>
+        Forever sweet, forever ours ❤️<br>
+        Happy Chocolate Day, my sweetheart 😻
+      </div>
+    </div>
+    <button class="btn-start" onclick="showPage3()">See Your Surprise 🎁</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p style="color:#3d251e;font-weight:bold;">Click to open your letter</p>
+  <div id="final-letter">
+    <img src="intro.gif" width="100">
+    <h3>Happy Chocolate Day, Babe 🍫</h3>
+    <p>
+      Like chocolate melts on the lips,<br>
+      my love for you warms my soul every day.<br>
+      I wish we get married one day 💍<br>
+    </p>
+    <b>Forever Yours ❤️</b>
+  </div>
+</section>
+
+<script>
+function showPage2(){document.getElementById('page1').style.display='none';document.getElementById('page2').style.display='block';}
+function showPage3(){document.getElementById('page2').style.display='none';document.getElementById('page3').style.display='flex';}
+
+let rainStarted=false;
+function openLetter(){
+  document.querySelector(".envelope").style.display='none';
+  document.getElementById("final-letter").style.display='block';
+  document.getElementById("loveSong").play();
+  if(!rainStarted){rainStarted=true;startChocoRain();}
+}
+function startChocoRain(){
+  for(let i=0;i<30;i++){
+    let c=document.createElement('div');
+    c.className='choco';
+    c.innerText='🍫';
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(Math.random()*3+3)+'s';
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
